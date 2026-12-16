@@ -15,8 +15,10 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Check project files & gradlew
+        run: |
+          ls -la
+          test -f gradlew && chmod +x gradlew || (echo "gradlew not found at root" && exit 1)
       - name: Build Debug APK
         run: ./gradlew assembleDebug
       - name: Upload APK
