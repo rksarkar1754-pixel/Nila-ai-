@@ -1,3 +1,4 @@
+
 name: Build APK
 
 on:
@@ -15,12 +16,16 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Check project files & gradlew
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Ensure gradlew exists
         run: |
-          ls -la
-          test -f gradlew && chmod +x gradlew || (echo "gradlew not found at root" && exit 1)
+          if [ ! -f gradlew ]; then
+            gradle wrapper --no-daemon
+          fi
+          chmod +x gradlew
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --no-daemon
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
