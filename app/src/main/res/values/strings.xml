@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Nila</string>
+    <string name="accessibility_service_label">Nila Voice Control</string>
+    <string name="accessibility_service_description">Allows Nila AI Assistant to read visible screen elements, open apps, scroll, tap buttons, and type messages hands-free when you command it.</string>
+    <string name="notification_listener_label">Nila Smart Reply</string>
+    <string name="fg_channel_name">Nila Voice Assistant</string>
+    <string name="fg_channel_desc">Keeps Nila listening in background when Always-On or Wake-Word mode is enabled.</string>
+</resources>
